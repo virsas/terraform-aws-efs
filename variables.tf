@@ -44,8 +44,8 @@ variable "performance_mode" {
   default     = "generalPurpose"
 
   validation {
-    condition           = contains(["generalPurpose", "maxIO"], var.performance_mode)
-    error_message       = "Expected values: generalPurpose, maxIO."
+    condition     = contains(["generalPurpose", "maxIO"], var.performance_mode)
+    error_message = "Expected values: generalPurpose, maxIO."
   }
 }
 
@@ -55,7 +55,7 @@ variable "throughput_mode" {
   default     = "bursting"
 
   validation {
-    condition = contains(["bursting", "provisioned", "elastic"], var.throughput_mode)
+    condition     = contains(["bursting", "provisioned", "elastic"], var.throughput_mode)
     error_message = "Expected values: bursting, provisioned, elastic."
   }
 }
@@ -66,7 +66,7 @@ variable "provisioned_throughput_in_mibps" {
   default     = 0
 
   validation {
-    condition = var.throughput_mode != "provisioned" || var.provisioned_throughput_in_mibps > 0
+    condition     = var.throughput_mode != "provisioned" || var.provisioned_throughput_in_mibps > 0
     error_message = "If 'throughput_mode' is 'provisioned', you must set a positive 'provisioned_throughput_in_mibps' value."
   }
 }
@@ -77,8 +77,8 @@ variable "replication_overwrite" {
   default     = "ENABLED"
 
   validation {
-    condition           = contains(["ENABLED", "DISABLED"], var.replication_overwrite)
-    error_message       = "Expected values: ENABLED, DISABLED."
+    condition     = contains(["ENABLED", "DISABLED"], var.replication_overwrite)
+    error_message = "Expected values: ENABLED, DISABLED."
   }
 }
 
